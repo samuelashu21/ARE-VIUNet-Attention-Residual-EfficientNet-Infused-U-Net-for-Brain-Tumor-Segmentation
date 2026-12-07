@@ -2,7 +2,7 @@
 
 ## Main validation output
 
-The notebook's `model.evaluate(X_val, y_val)` output reports the following values:
+The notebook's `model.evaluate(X_val, y_val)` output reports the following values for the ARE-VIUNet build with 17,862,456 (17.86M, 68.14 MB) total parameters—comprising 13,806,805 (52.67 MB) trainable and 4,055,651 (15.47 MB) non-trainable parameters with the encoder backbone frozen (superseding any earlier 21.05M reference from a different configuration):
 
 | Metric | Value |
 |---|---:|

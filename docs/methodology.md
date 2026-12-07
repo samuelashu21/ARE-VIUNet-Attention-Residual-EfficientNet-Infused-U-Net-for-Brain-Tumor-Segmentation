@@ -17,9 +17,7 @@ The notebook logs an error for a patient folder where the T2 file is empty. It c
 
 Each MRI modality volume is normalized independently using min-max normalization:
 
-\[
-X_{norm} = \frac{X - X_{min}}{X_{max} - X_{min} + 10^{-8}}
-\]
+$$X_{norm} = \frac{X - X_{min}}{X_{max} - X_{min} + 10^{-8}}$$
 
 ## 3. Slice extraction and resizing
 
@@ -33,9 +31,7 @@ The three MRI slices are stacked in the order T2-FLAIR, T1ce, T2. The image tens
 
 The notebook converts the segmentation to a binary mask using:
 
-\[
-y_{binary} = (y > 0)
-\]
+$$y_{binary} = (y > 0)$$
 
 A final channel dimension is added, resulting in a target shape of `128 × 128 × 1`.
 
@@ -67,15 +63,13 @@ The notebook's `model.fit` call receives `X_train` and `y_train` directly. The a
 
 The compiled model uses the sum of Dice loss and binary focal cross-entropy.
 
-\[
-L_{combined} = L_{Dice} + L_{Focal}
-\]
+$$L_{combined} = L_{Dice} + L_{Focal}$$
 
 The notebook initially defines a custom focal-loss function, then later redefines `focal_loss` using `tf.keras.losses.BinaryFocalCrossentropy()`. The later definition is the one referenced by the compiled `combined_loss`.
 
 ## 8. Optimization and callbacks
 
-The model is compiled with Adam and learning rate `1e-4`. Metrics include Dice coefficient, IoU, Keras Precision, Keras Recall, and BinaryAccuracy.
+The model is compiled with Adam and learning rate `1e-4`. In the recorded run with the encoder backbone frozen, the network contains 17,862,456 (17.86M, 68.14 MB) total parameters—13,806,805 (52.67 MB) trainable and 4,055,651 (15.47 MB) non-trainable—superseding any earlier 21.05M reference from a different configuration. Metrics include Dice coefficient, IoU, Keras Precision, Keras Recall, and BinaryAccuracy.
 
 Training uses batch size 4, maximum 100 epochs, and `shuffle=True`. Callbacks include:
 

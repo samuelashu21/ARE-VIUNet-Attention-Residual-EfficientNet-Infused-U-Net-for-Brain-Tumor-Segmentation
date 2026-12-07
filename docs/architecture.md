@@ -2,7 +2,7 @@
 
 ## Summary
 
-The notebook implements a segmentation network named ARE-VIUNet: Attention Residual EfficientNet-Infused U-Net. It uses EfficientNetB0 as the encoder and a custom U-Net-like decoder. Attention gates filter encoder skip features before concatenation, while residual blocks refine decoder representations.
+The notebook implements a segmentation network named ARE-VIUNet: Attention Residual EfficientNet-Infused U-Net. It uses EfficientNetB0 as the encoder and a custom U-Net-like decoder. Attention gates filter encoder skip features before concatenation, while residual blocks refine decoder representations. In the recorded run with the encoder backbone frozen, the network has 17,862,456 (17.86M, 68.14 MB) total parameters—13,806,805 (52.67 MB) trainable and 4,055,651 (15.47 MB) non-trainable—superseding any earlier 21.05M figure from a different configuration.
 
 ## Input and output
 
@@ -63,6 +63,14 @@ Each decoder block upsamples its input, gates the corresponding skip tensor, con
 
 After the fourth decoder block, the notebook applies another 2× upsampling operation, a 32-filter 3×3 convolution with ReLU, batch normalization, and a one-filter 1×1 sigmoid output convolution. The output layer explicitly uses `dtype="float32"`.
 
+## Parameter footprint (recorded run)
+
+| Metric | Value |
+|---|---:|
+| Total parameters | 17,862,456 (68.14 MB) |
+| Trainable parameters | 13,806,805 (52.67 MB) |
+| Non-trainable parameters | 4,055,651 (15.47 MB) |
+
 ## Conceptual flow
 
 ```text
@@ -84,6 +92,3 @@ Multi-modal MRI (128 × 128 × 3)
        1 × 1 sigmoid
               |
  Binary tumor mask (128 × 128 × 1)
-```
-
-This diagram is a conceptual summary of the model-building function in the notebook, not a replacement implementation.
