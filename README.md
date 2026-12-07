@@ -111,7 +111,7 @@ The notebook installs `segmentation-models` and `nibabel` and imports TensorFlow
 ## Citation
 
 **Researcher:** Samuel Ashagrre Guigsa ,Samuel Ashagrre Guigsa,Yohannes Abinet Worku,Wendimu Baye Messelle,Kelemework Kindie  Moges,Tesfahun Nurrie Mengestie,Alemitu Mersha Demsew,Mintesnot Abebe  Workneh .
-we will add  citations of  the  ARE-VIUNet paper using its final published bibliographic information. Add the DOI, proceedings details, and publication status here once confirmed. Do not invent citation details.
+we will add  citations of  the  ARE-VIUNet paper using its final published bibliographic information.
 
 ## Contact
 
